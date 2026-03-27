@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pão da Vida Sistemas — Gestão para Igrejas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --warm: #f5e6cc;
+    --amber: #c8832a;
+    --amber-light: #e8a84a;
+    --brown: #5c3a1e;
+    --brown-light: #8b5a2b;
+    --gold: #d4a847;
+    --text: #3a2410;
+    --text-muted: #7a5a3a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, #f7ddb0 0%, transparent 70%),
+      linear-gradient(160deg, #fdf0d8 0%, #f9e8c0 40%, #f0d49a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 80%, rgba(200,131,42,.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(212,168,71,.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* grain overlay */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: .4;
+    pointer-events: none;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(253,246,236,.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,131,42,.15);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--brown);
+    letter-spacing: .02em;
+  }
+
+  .nav-logo span { color: var(--amber); }
+
+  .nav-cta {
+    background: var(--amber);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .85rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--brown); transform: translateY(-1px); }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,131,42,.12);
+    border: 1px solid rgba(200,131,42,.3);
+    color: var(--amber);
+    font-size: .78rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 50px;
+    margin-bottom: 28px;
+    animation: fadeUp .7s ease both;
+  }
+
+  .hero-badge::before { content: '✦'; }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 7vw, 5.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--brown);
+    max-width: 820px;
+    animation: fadeUp .8s .1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  .hero p {
+    font-size: clamp(1rem, 2vw, 1.18rem);
+    color: var(--text-muted);
+    max-width: 540px;
+    line-height: 1.7;
+    margin: 24px auto 40px;
+    font-weight: 300;
+    animation: fadeUp .8s .2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp .8s .3s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--amber) 0%, var(--gold) 100%);
+    color: #fff;
+    border: none;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 8px 32px rgba(200,131,42,.35);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,131,42,.45); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--brown);
+    border: 1.5px solid rgba(92,58,30,.25);
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-secondary:hover { border-color: var(--amber); color: var(--amber); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: .75rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    animation: fadeIn 1.2s .8s ease both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, var(--amber), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    text-align: center;
+    padding: 24px;
+    color: var(--amber);
+    font-size: 1.4rem;
+    letter-spacing: .3em;
+    opacity: .6;
+  }
+
+  /* ── SECTION ── */
+  section { padding: 90px 24px; }
+
+  .section-label {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 500px;
+  }
+
+  /* ── FEATURES ── */
+  .features-section {
+    background: linear-gradient(180deg, var(--cream) 0%, #faebd0 100%);
+  }
+
+  .features-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  @media(max-width:768px) {
+    .features-inner { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  .features-left { position: sticky; top: 100px; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media(max-width:480px) {
+    .features-grid { grid-template-columns: 1fr; }
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,.7);
+    border: 1px solid rgba(200,131,42,.15);
+    border-radius: 20px;
+    padding: 28px 24px;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    backdrop-filter: blur(6px);
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(200,131,42,.12);
+    border-color: rgba(200,131,42,.3);
+  }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .feature-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 8px;
+  }
+
+  .feature-card p {
+    font-size: .88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── VERSE BANNER ── */
+  .verse-banner {
+    background: linear-gradient(135deg, var(--brown) 0%, #3a2010 100%);
+    color: var(--warm);
+    text-align: center;
+    padding: 80px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .verse-banner::before {
+    content: '❝';
+    position: absolute;
+    top: -20px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 14rem;
+    color: rgba(255,255,255,.04);
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .verse-banner blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-style: italic;
+    font-weight: 400;
+    max-width: 700px;
+    margin: 0 auto 16px;
+    line-height: 1.5;
+    color: #f5e0bc;
+  }
+
+  .verse-ref {
+    font-size: .85rem;
+    letter-spacing: .1em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--cream);
+  }
+
+  .contact-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  @media(max-width:700px) {
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  .contact-form {
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(200,131,42,.18);
+    border-radius: 24px;
+    padding: 36px 32px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 40px rgba(200,131,42,.07);
+  }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-group label {
+    display: block;
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--brown-light);
+    margin-bottom: 8px;
+    letter-spacing: .04em;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid rgba(200,131,42,.2);
+    border-radius: 12px;
+    background: rgba(253,246,236,.6);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .92rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(200,131,42,.1);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .btn-whatsapp {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #25d366;
+    color: #fff;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 8px;
+    transition: background .2s, transform .15s;
+  }
+  .btn-whatsapp:hover { background: #1db855; transform: translateY(-1px); }
+
+  .whatsapp-icon {
+    width: 22px; height: 22px;
+    fill: #fff;
+  }
+
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 16px;
+  }
+
+  .contact-info p {
+    font-size: .95rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  .contact-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,131,42,.1);
+    border: 1px solid rgba(200,131,42,.2);
+    color: var(--brown-light);
+    font-size: .85rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    margin: 0 6px 10px 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown);
+    color: rgba(245,230,204,.6);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: .82rem;
+  }
+
+  footer strong { color: var(--warm); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: .4; }
+    50% { opacity: 1; }
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">Pão da Vida <span>Sistemas</span></div>
+  <a href="#contato" class="nav-cta">Fale Conosco</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Gestão para Igrejas</div>
+  <h1>Tecnologia a serviço<br/>do <em>Reino de Deus</em></h1>
+  <p>Uma plataforma completa para sua igreja: membros, avisos, pedidos de oração e muito mais — tudo em um só lugar.</p>
+  <div class="hero-actions">
+    <a href="#contato" class="btn-primary">Quero conhecer →</a>
+    <a href="#funcionalidades" class="btn-secondary">Ver funcionalidades</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- FEATURES -->
+<section class="features-section" id="funcionalidades">
+  <div class="features-inner">
+    <div class="features-left reveal">
+      <span class="section-label">Funcionalidades</span>
+      <h2 class="section-title">Tudo que sua<br/>igreja precisa</h2>
+      <p class="section-sub">Desenvolvido especialmente para comunidades cristãs, com foco em simplicidade, comunhão e organização.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <span class="feature-icon">🙏</span>
+        <h3>Pedidos de Oração</h3>
+        <p>Membros enviam pedidos e a comunidade intercede em tempo real.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">👥</span>
+        <h3>Gestão de Membros</h3>
+        <p>Cadastro completo, aniversários e acompanhamento pastoral.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">📢</span>
+        <h3>Avisos e Notificações</h3>
+        <p>Envie comunicados instantâneos para todos via push notification.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">📖</span>
+        <h3>Versículo do Dia</h3>
+        <p>Palavra diária entregue automaticamente para edificar a fé.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🖼️</span>
+        <h3>Galeria da Igreja</h3>
+        <p>Registre momentos especiais e compartilhe com a congregação.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">📱</span>
+        <h3>App Mobile</h3>
+        <p>Disponível para Android. Acesso fácil para todos os membros.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERSE BANNER -->
+<div class="verse-banner">
+  <blockquote>
+    "E perseveravam na doutrina dos apóstolos, na comunhão, no partir do pão e nas orações."
+  </blockquote>
+  <p class="verse-ref">Atos 2:42</p>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contato">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <span class="section-label">Contato</span>
+      <h3 class="section-title">Sua igreja merece<br/>o melhor cuidado</h3>
+      <p>Entre em contato e descubra como o Pão da Vida Sistemas pode transformar a gestão da sua comunidade.</p>
+      <div>
+        <span class="contact-chip">✦ Suporte dedicado</span>
+        <span class="contact-chip">✦ Fácil de usar</span>
+        <span class="contact-chip">✦ Feito por cristãos</span>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label>Nome da Igreja</label>
+        <input type="text" placeholder="Ex: Igreja Batista da Paz"/>
+      </div>
+      <div class="form-group">
+        <label>Seu nome</label>
+        <input type="text" placeholder="Pastor, líder ou responsável"/>
+      </div>
+      <div class="form-group">
+        <label>Cidade / Estado</label>
+        <input type="text" placeholder="Ex: Ilhéus, BA"/>
+      </div>
+      <div class="form-group">
+        <label>Mensagem (opcional)</label>
+        <textarea placeholder="Conte um pouco sobre sua igreja..."></textarea>
+      </div>
+      <a id="whatsapp-btn" href="#" class="btn-whatsapp" target="_blank">
+        <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Enviar via WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Pão da Vida Sistemas</strong> — Feito com fé e código 🍞</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // WhatsApp dynamic message
+  const wbtn = document.getElementById('whatsapp-btn');
+  wbtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    const igreja = document.querySelector('input[placeholder*="Igreja"]').value.trim();
+    const nome   = document.querySelector('input[placeholder*="Pastor"]').value.trim();
+    const cidade = document.querySelector('input[placeholder*="Ilhéus"]').value.trim();
+    const msg    = document.querySelector('textarea').value.trim();
+
+    let texto = `Olá! Tenho interesse no *Pão da Vida Sistemas*.\n\n`;
+    if (igreja) texto += `⛪ Igreja: ${igreja}\n`;
+    if (nome)   texto += `👤 Nome: ${nome}\n`;
+    if (cidade) texto += `📍 Cidade: ${cidade}\n`;
+    if (msg)    texto += `\n💬 ${msg}`;
+
+    // Substitua pelo seu número
+    const numero = '5573982092047';
+    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, '_blank');
+  });
+</script>
+</body>
+</html>
